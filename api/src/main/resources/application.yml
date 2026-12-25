@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: tayers-backend
+  datasource:
+    # Docker Compose bu değerleri ortam değişkenleriyle verir.
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:55432/tayers}
+    username: ${SPRING_DATASOURCE_USERNAME:tayers}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    hikari:
+      # Milisaniye. Boş bağlantı beklemesi ile sorgu süresinin toplamı arayüzün sabrını (20 sn) aşmasın.
+      connection-timeout: 5000
+      # PostGIS'in yüksek maliyet tahmini JIT'i tetikler; derleme sorgudan uzun sürer.
+      connection-init-sql: SET jit = off; SET statement_timeout = '15s'
+  flyway:
+    # Ayrı bağlantı açar: uzun süren bir migration yukarıdaki sorgu zaman aşımına takılmaz.
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    locations: classpath:db/migration
+    clean-disabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  # Harita yanıtları birkaç MB olabilir; sıkıştırma ~%85 küçültür.
+  compression:
+    enabled: true
+    mime-types: application/json,application/geo+json,application/problem+json
+    min-response-size: 2KB
+  error:
+    include-stacktrace: never
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+tayers:
+  tiles:
+    # Analiz motorunun karo dosyalarını yazdığı klasör.
+    directory: ${TAYERS_TILES_DIR:../analysis/data/processed/tiles}
+  # Analiz motorunun config.yaml dosyasındaki fire_history değerleriyle aynı olmalı; bir test karşılaştırır.
+  fire-history:
+    radius-m: 5000
+    lookback-years: 10
+    # Uydu serisi sırasıyla: her uydu, sıradakinin yüklenmiş ilk gününe kadar sayılır.
+    firms-products: VIIRS_SNPP_SP, VIIRS_NOAA20_SP
+    firms-near-real-time:
+      VIIRS_SNPP_SP: VIIRS_SNPP_NRT
+      VIIRS_NOAA20_SP: VIIRS_NOAA20_NRT
