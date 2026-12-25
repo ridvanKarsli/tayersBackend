@@ -25,6 +25,7 @@ Analiz motoru açık veriyi indirir, hesaplar ve PostgreSQL/PostGIS'e yazar. API
 | [docs/isletim.md](docs/isletim.md) | Sunucuya kurulum, yedekleme, güncelleme |
 | [docs/kararlar.md](docs/kararlar.md) | Veritabanı geçişlerinin gönderdiği kararlar |
 | [docs/veri-lisanslari.md](docs/veri-lisanslari.md) | Veri lisansları |
+| [CHANGELOG.md](CHANGELOG.md) | Tarih sırasıyla ne değişti |
 
 ## Kurulum
 
