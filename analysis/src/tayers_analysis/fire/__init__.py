@@ -1,0 +1,1 @@
+"""Yangın modülü (statik)."""
