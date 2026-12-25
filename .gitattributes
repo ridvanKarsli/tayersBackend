@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# cmd.exe yalnızca LF ile biten betikte etiketleri bulamayabilir.
+*.cmd text eol=crlf
+*.pbf binary
+*.tif binary
+*.pmtiles binary
